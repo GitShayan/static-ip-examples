@@ -3,8 +3,16 @@
 ## One node: HTTP Request → Proxy
 
 In the HTTP Request node, choose **Add option → Proxy** and enter your proxy URL. Only this node uses the static
-IP; the rest of the workflow is unchanged. Check which proxy URL schemes your n8n version accepts. If it can't
-use `https://`, the HTTP endpoint (`http://USER:PASS@203.0.113.42:3128`) works but is not encrypted to the proxy.
+IP; the rest of the workflow is unchanged.
+
+```text
+https://USER:PASS@203.0.113.42:443
+```
+
+Current n8n (2.x; checked in the 2.48 source, November 2026) opens a CONNECT tunnel through this URL with
+`https-proxy-agent`, so the connection to the proxy, password included, is encrypted. On an older n8n where the
+`https://` URL fails, the HTTP endpoint (`http://USER:PASS@203.0.113.42:3128`) works but is not encrypted to the
+proxy.
 
 Test it with a node that calls `https://ifconfig.me/ip`: the response should be your static IP.
 
