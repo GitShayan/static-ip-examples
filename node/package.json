@@ -1,0 +1,15 @@
+{
+  "name": "static-ip-examples-node",
+  "private": true,
+  "type": "module",
+  "description": "fetch through a static-IP proxy with undici ProxyAgent",
+  "scripts": {
+    "start": "node fetch-undici.mjs"
+  },
+  "dependencies": {
+    "undici": "^7.10.0"
+  },
+  "engines": {
+    "node": ">=20.18.1"
+  }
+}

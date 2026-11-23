@@ -1,0 +1,18 @@
+# PROXY_URL comes from your shell or a .env file next to this file (keep .env out of git):
+#   PROXY_URL=https://USER:PASS@203.0.113.42:443
+# Run: docker compose run --rm check-ip
+services:
+  check-ip:
+    image: curlimages/curl:8.11.1
+    environment:
+      HTTPS_PROXY: ${PROXY_URL:?set PROXY_URL}
+      NO_PROXY: localhost,127.0.0.1,db
+    command: ["--fail", "--silent", "--show-error", "https://ifconfig.me/ip"]
+
+  # Your app: the same variables work for most HTTP clients that honor them.
+  # app:
+  #   build: .
+  #   environment:
+  #     HTTPS_PROXY: ${PROXY_URL}
+  #     HTTP_PROXY: ${PROXY_URL}
+  #     NO_PROXY: localhost,127.0.0.1,db,redis

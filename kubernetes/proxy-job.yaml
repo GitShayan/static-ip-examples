@@ -1,0 +1,33 @@
+# kubectl apply -f proxy-job.yaml && kubectl logs job/check-egress-ip
+# Replace the Secret value, or create it with:
+#   kubectl create secret generic static-ip-proxy --from-literal=PROXY_URL='https://USER:PASS@203.0.113.42:443'
+apiVersion: v1
+kind: Secret
+metadata:
+  name: static-ip-proxy
+type: Opaque
+stringData:
+  PROXY_URL: https://USER:PASS@203.0.113.42:443
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: check-egress-ip
+spec:
+  backoffLimit: 0
+  ttlSecondsAfterFinished: 600
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: curl
+          image: curlimages/curl:8.11.1
+          env:
+            - name: HTTPS_PROXY
+              valueFrom:
+                secretKeyRef:
+                  name: static-ip-proxy
+                  key: PROXY_URL
+            - name: NO_PROXY
+              value: localhost,127.0.0.1,.svc,.cluster.local
+          args: ["--fail", "--silent", "--show-error", "https://ifconfig.me/ip"]

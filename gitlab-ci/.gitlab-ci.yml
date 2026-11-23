@@ -1,0 +1,12 @@
+# Add a masked CI/CD variable named PROXY_URL (Settings -> CI/CD -> Variables),
+# value like https://USER:PASS@203.0.113.42:443
+call_allowlisted_api:
+  image:
+    name: curlimages/curl:8.11.1
+    entrypoint: [""]
+  script:
+    - >
+      curl --fail --silent --show-error --max-time 30 --proxy "$PROXY_URL"
+      -o /dev/null -w "API status: %{http_code}\n" https://api.example.com/v1/health
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

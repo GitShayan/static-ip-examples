@@ -1,0 +1,28 @@
+# Copy to .github/workflows/static-ip.yml. Add a repository secret named PROXY_URL
+# (Settings -> Secrets and variables -> Actions), value like https://USER:PASS@203.0.113.42:443
+name: Call an allowlisted API through a static IP
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  call-api:
+    runs-on: ubuntu-latest
+    steps:
+      # Only steps that set the proxy use the static IP; all other steps keep GitHub's normal network.
+      - name: Call the allowlisted API
+        env:
+          PROXY_URL: ${{ secrets.PROXY_URL }}
+        run: |
+          curl --fail --silent --show-error --max-time 30 --proxy "$PROXY_URL" \
+            -o /dev/null -w "API status: %{http_code}\n" https://api.example.com/v1/health
+
+      # Tools that read proxy environment variables (curl, git, pip, requests, many CLIs):
+      - name: Run a script against the allowlisted database API
+        env:
+          HTTPS_PROXY: ${{ secrets.PROXY_URL }}
+          NO_PROXY: localhost,127.0.0.1
+        run: ./scripts/sync.sh
