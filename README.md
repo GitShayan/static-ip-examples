@@ -34,7 +34,7 @@ curl --fail --silent --show-error --proxy "$PROXY_URL" https://ifconfig.me/ip
 | [curl](curl/) | Check the exit IP, call an API through the proxy |
 | [python](python/) | `requests` and `httpx` |
 | [node](node/) | `fetch` with an undici `ProxyAgent`, only for chosen requests |
-| [github-actions](github-actions/) | Use the proxy only in the steps that need the allowlisted IP ; or the ready-made action [GitShayan/static-ip-proxy-action](https://github.com/GitShayan/static-ip-proxy-action) |
+| [github-actions](github-actions/) | Use the proxy only in the steps that need the allowlisted IP, or use the ready-made action [GitShayan/static-ip-proxy-action](https://github.com/GitShayan/static-ip-proxy-action) |
 | [gitlab-ci](gitlab-ci/) | Same for GitLab CI/CD |
 | [docker](docker/) | Proxy environment variables in docker compose |
 | [kubernetes](kubernetes/) | A Secret plus a Job that uses the proxy |
